@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  nama         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(100)
+  passwordHash String   @db.VarChar(100)
+  noHp         String?  @db.VarChar(20)
+  role         String   @default("penyewa") @db.VarChar(20)
+  createdAt    DateTime @default(now())
+
+  refreshTokens RefreshToken[]
+  penyewaan     Penyewaan[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique @db.VarChar(500)
+  userId    Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Kategori {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique @db.VarChar(60)
+  deskripsi String?  @db.VarChar(255)
+  createdAt DateTime @default(now())
+
+  alat Alat[]
+
+  @@map("kategori")
+}
+
+model Alat {
+  id           Int      @id @default(autoincrement())
+  kode         String   @unique @db.VarChar(20)
+  nama         String   @db.VarChar(100)
+  deskripsi    String?  @db.Text
+  gambarUrl    String?  @db.VarChar(500)
+  hargaPerHari Int
+  stokTotal    Int      @default(1)
+  stokTersedia Int      @default(1)
+  kondisi      String   @default("baik") @db.VarChar(20)
+  kategoriId   Int
+  createdAt    DateTime @default(now())
+
+  kategori        Kategori          @relation(fields: [kategoriId], references: [id])
+  detailPenyewaan DetailPenyewaan[]
+
+  @@map("alat")
+}
+
+model Penyewaan {
+  id             Int      @id @default(autoincrement())
+  kodeBooking    String   @unique @db.VarChar(30)
+  userId         Int
+  tanggalMulai   DateTime
+  tanggalSelesai DateTime
+  lamaHari       Int
+  totalHarga     Int
+  status         String   @default("menunggu") @db.VarChar(20)
+  catatan        String?  @db.VarChar(255)
+  createdAt      DateTime @default(now())
+
+  user            User              @relation(fields: [userId], references: [id])
+  detailPenyewaan DetailPenyewaan[]
+
+  @@map("penyewaan")
+}
+
+model DetailPenyewaan {
+  id          Int @id @default(autoincrement())
+  penyewaanId Int
+  alatId      Int
+  jumlah      Int
+  hargaSatuan Int
+  subtotal    Int
+
+  penyewaan Penyewaan @relation(fields: [penyewaanId], references: [id], onDelete: Cascade)
+  alat      Alat      @relation(fields: [alatId], references: [id])
+
+  @@unique([penyewaanId, alatId])
+  @@map("detail_penyewaan")
+}
