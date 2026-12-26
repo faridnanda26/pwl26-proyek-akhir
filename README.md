@@ -10,8 +10,8 @@ Dibangun sebagai Proyek Akhir (EAS) mata kuliah **Pemrograman Web Lanjut** — T
 
 | No | Nama | NIM | Role di Tim |
 | :-: | :--- | :--- | :--- |
-| 1 | *(Isi Nama Anggota 1)* | *(Isi NIM Anggota 1)* | Auth, Pengguna & Modul Inventaris |
-| 2 | *(Isi Nama Anggota 2)* | *(Isi NIM Anggota 2)* | Modul Penyewaan, Transaksi Stok & Seed |
+| 1 | Cindy Natasya Aulia Putri | F1D02310109 | Modul Penyewaan, Transaksi Stok & Seed |
+| 2 | Farid Nanda Syauqi | F1D02310050 | Auth, Pengguna & Modul Inventaris |
 
 ---
 
