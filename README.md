@@ -17,9 +17,9 @@ Dibangun sebagai Proyek Akhir (EAS) mata kuliah **Pemrograman Web Lanjut** — T
 
 ## Link Aplikasi (Produksi)
 
-* **Front End (Vue 3):** `https://(isi-domain-frontend-anda).vercel.app`
-* **Back End REST API (Express + Railway):** `https://(isi-domain-backend-anda).up.railway.app`
-* **Repository GitHub:** `https://github.com/(username-anda)/pwl26-proyek-akhir`
+* **Front End (Vue 3):** `https://frontend-production-e17cd336.up.railway.app`
+* **Back End REST API (Express + Railway):** `https://backend-production-0ec2a91e.up.railway.app`
+* **Repository GitHub:** `https://github.com/faridnanda26/pwl26-proyek-akhir.git`
 
 ---
 
